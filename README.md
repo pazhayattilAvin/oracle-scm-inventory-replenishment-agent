@@ -2,13 +2,21 @@
 
 This Python demo uses two CrewAI agents to review a stock record and simulate a replenishment request. An analyst checks demand and stock levels. A second agent drafts a request if the analyst recommends replenishment. The script uses five sample items in a pandas table and sends no purchase orders to Oracle.
 
-## Project diagrams
+## Screenshots
 
-| Stock on hand | Reorder point | Suggested units |
-| --- | --- | --- |
-| ![Laptop 12, Printer 8, Monitor 5](stock-on-hand.svg) | ![Laptop 15, Printer 10, Monitor 8](reorder-point.svg) | ![Laptop 18, Printer 18, Monitor 17](suggested-units.svg) |
+These terminal screenshots show the three Python tool functions called directly for `ITEM001` without the CrewAI decorators or a model key. The final status is simulated. No request went to a purchasing system.
 
-The charts show three items below their reorder points. Each bar uses the same 0–20 unit scale. Values come from the sample inventory and the Python calculation in [inventory_replenishment_agent.py](inventory_replenishment_agent.py).
+### Inventory lookup
+
+![Inventory lookup](stock.jpg)
+
+### Reorder quantity
+
+![Reorder quantity](quantity.jpg)
+
+### Simulated request
+
+![Simulated request](request.jpg)
 
 ## Worked example
 
