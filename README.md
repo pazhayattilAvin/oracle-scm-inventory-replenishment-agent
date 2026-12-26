@@ -1,34 +1,32 @@
-# Oracle SCM Inventory Replenishment AI Agent
+# Oracle SCM Inventory Replenishment Agent
 
-A smart **AI-powered Inventory Replenishment Agent** built using Python and CrewAI that simulates real-world Oracle Fusion Cloud SCM functionality.
+This Python demo uses two CrewAI agents to review a stock record and simulate a replenishment request. An analyst checks demand and stock levels. A second agent drafts a request if the analyst recommends replenishment. The script uses five sample items in a pandas table and sends no purchase orders to Oracle.
 
-Designed to demonstrate how custom AI agents can automate inventory decisions, reduce stockouts, and optimize replenishment — a perfect project for Oracle SCM Functional Analysts.
+## Project diagrams
 
----
+| Stock on hand | Reorder point | Suggested units |
+| --- | --- | --- |
+| ![Laptop 12, Printer 8, Monitor 5](stock-on-hand.svg) | ![Laptop 15, Printer 10, Monitor 8](reorder-point.svg) | ![Laptop 18, Printer 18, Monitor 17](suggested-units.svg) |
 
-## 🎯 Project Objective
+The charts show three items below their reorder points. Each bar uses the same 0–20 unit scale. Values come from the sample inventory and the Python calculation in [inventory_replenishment_agent.py](inventory_replenishment_agent.py).
 
-To build an intelligent agent that analyzes inventory data and automatically generates replenishment requests (Purchase Requisition / Move Orders) — just like a real Oracle SCM analyst.
+## Worked example
 
----
+For `ITEM001`, the laptop has 12 units in stock and a reorder point of 15. Monthly demand is 25 units and delivery takes 7 days. The tool adds a fixed buffer of 10 units, drops the fractional part and returns at least zero.
 
-## ✨ Features
+```python
+max(0, int((25 / 30) * 7 + 15 - 12 + 10))  # 18 units
+```
 
-- **Real-time Inventory Analysis** – Checks current stock vs reorder point
-- **Intelligent Reorder Calculation** – Uses demand, lead time, and safety stock logic
-- **Automated Replenishment Request** – Creates simulated Purchase Requisition + Move Order
-- **Multi-Agent Architecture** – Two specialized agents working together (Analyst + Execution Specialist)
-- **Oracle SCM Ready** – Easily extendable to connect with Oracle Fusion REST APIs
-- **Professional Logging** – Clear step-by-step reasoning and output
+The quantity is a suggestion. The agent separately decides whether to request it.
 
----
+## Run the simulation
 
-## 🛠️ Tech Stack
+Use Python 3.11 with pandas and CrewAI. The file currently sets its model provider configuration inside the script. Before running it, replace the placeholder credential assignment with a local environment lookup and keep credentials out of version control.
 
-- **Python 3.11**
-- **CrewAI** – Multi-agent orchestration framework
-- **LangChain** tools
-- **Pandas** – Data handling
-- **Groq / OpenAI** – LLM (Large Language Model)
+```sh
+python -m pip install pandas crewai
+python inventory_replenishment_agent.py
+```
 
----
+Enter `ITEM001` when prompted and compare the result with the calculation above.
